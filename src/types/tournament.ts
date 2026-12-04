@@ -6,9 +6,9 @@ export type TournamentFormat =
   | 'Swiss Round'
   | 'Vòng loại'
   | 'Cycle (Top 4)'
-  | 'Double Elimination'
   | 'Vòng bảng + Playoffs'
   | 'Vòng bảng A/B (9 Rounds)'
+  | 'Vòng tròn (4 Teams)'
   | 'Single Elimination';
 
 export interface PlayerMember {
@@ -17,6 +17,7 @@ export interface PlayerMember {
   role: 'Đội chính' | 'Dự bị' | 'HLV';
   registeredRank: string;
   trackerRank: string;
+  trackerUrl?: string;
   winRate: string;
   integrityScore: number;
 }
@@ -30,7 +31,7 @@ export interface Team {
   paymentMethod: string;
   status: 'pending' | 'approved' | 'disqualified';
   seed?: number;
-  group?: 'A' | 'B';
+  group?: 'A' | 'B' | 'C' | 'D';
   points: number;
   wins: number;
   losses: number;
@@ -87,11 +88,34 @@ export interface EvidenceSubmission {
   trackerCheck: TrackerCheckResult;
 }
 
+export interface MatchRoundScore {
+  roundLabel: string;
+  scoreLabel: string;
+  winnerOrLeader?: string;
+  detail?: string;
+}
+
+export interface MatchStats {
+  mapOrMode: string;
+  formatLabel: string;
+  duration?: string;
+  mvpPlayer?: string;
+  highlightStat?: string;
+}
+
+export interface LobbyRoundStanding {
+  teamId: string;
+  roundPoints: number;
+  totalPoints: number;
+}
+
 export interface Match {
   id: string;
-  round: 'Bán kết 1' | 'Bán kết 2' | 'Chung kết';
+  round: string;
   teamAId: string | null;
   teamBId: string | null;
+  participantIds?: string[];
+  lobbyStandings?: LobbyRoundStanding[];
   scoreA: number;
   scoreB: number;
   lobbyId: string;
@@ -108,6 +132,9 @@ export interface Match {
   winnerId: string | null;
   disqualifiedTeamId?: string | null;
   evidence?: EvidenceSubmission;
+  liveStreamUrl?: string;
+  matchStats?: MatchStats;
+  roundScores?: MatchRoundScore[];
 }
 
 export interface DisputeTicket {

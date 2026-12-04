@@ -15,6 +15,8 @@ import { GAME_CATALOG, formatVND } from '../data/mockData';
 interface TournamentListGridProps {
   tournaments: TournamentConfig[];
   selectedTournamentId?: string | null;
+  activeGame?: GameDiscipline;
+  onChangeGame?: (game: GameDiscipline) => void;
   onSelectTournament: (id: string) => void;
   onRegisterClick: (id: string) => void;
 }
@@ -47,10 +49,17 @@ const GAME_ORDER: GameDiscipline[] = ['valorant', 'lol', 'delta_force'];
 export function TournamentListGrid({
   tournaments,
   selectedTournamentId,
+  activeGame: controlledGame,
+  onChangeGame,
   onSelectTournament,
   onRegisterClick,
 }: TournamentListGridProps) {
-  const [activeGame, setActiveGame] = useState<GameDiscipline>('valorant');
+  const [internalGame, setInternalGame] = useState<GameDiscipline>('valorant');
+  const activeGame = controlledGame ?? internalGame;
+  const setActiveGame = (g: GameDiscipline) => {
+    setInternalGame(g);
+    onChangeGame?.(g);
+  };
 
   const gameInfo = GAME_CATALOG[activeGame];
   const gameTournaments = tournaments.filter((t) => t.gameId === activeGame);
